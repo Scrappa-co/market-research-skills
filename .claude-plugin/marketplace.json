@@ -1,0 +1,18 @@
+{
+  "name": "scrappa",
+  "owner": {
+    "name": "Scrappa",
+    "url": "https://scrappa.co"
+  },
+  "metadata": {
+    "description": "Market research skills for AI agents, powered by the Scrappa API.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "market-research-skills",
+      "source": "./",
+      "description": "Competitor traffic, Facebook ads, reviews and local businesses as finished reports."
+    }
+  ]
+}

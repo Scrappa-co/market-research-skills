@@ -1,0 +1,13 @@
+{
+  "name": "market-research-skills",
+  "description": "Market research skills for AI agents: competitor traffic, Facebook ads, reviews and local businesses as finished reports.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Scrappa",
+    "url": "https://scrappa.co"
+  },
+  "homepage": "https://scrappa.co/?utm_source=github&utm_medium=repo&utm_campaign=market-research-skills",
+  "repository": "https://github.com/Scrappa-co/market-research-skills",
+  "license": "MIT",
+  "keywords": ["market-research", "competitor-analysis", "similarweb", "facebook-ads", "google-maps", "reviews"]
+}
