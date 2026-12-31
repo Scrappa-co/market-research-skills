@@ -11,6 +11,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UTM = "utm_source=github&utm_medium=repo&utm_campaign=market-research-skills"
 KEY = re.compile(r"X-API-KEY: (?!\$SCRAPPA_API_KEY)|SCRAPPA_API_KEY=\"?(?!YOUR_API_KEY)[^\s\"$]", re.IGNORECASE)
+TOKEN = re.compile(r"\b(?=[A-Za-z0-9_|]*[0-9])(?=[A-Za-z0-9_|]*[A-Za-z])[A-Za-z0-9_|]{32,}\b")
 errors = []
 
 
@@ -37,12 +38,19 @@ def check_headers():
         errors.append("the section Rules is missing or differs between the skills")
 
 
+def check_keys():
+    for file in sorted(ROOT.rglob("*")):
+        if not file.is_file() or ".git" in file.relative_to(ROOT).parts or file == pathlib.Path(__file__).resolve():
+            continue
+        text = file.read_text(encoding="utf-8")
+        if KEY.search(text) or TOKEN.search(re.sub(r"https?://\S+", "", text)):
+            errors.append(f"{file.relative_to(ROOT)}: looks like a real API key")
+
+
 def check_links(files):
     urls = set()
     for file in files:
         text = file.read_text(encoding="utf-8")
-        if KEY.search(text):
-            errors.append(f"{file.relative_to(ROOT)}: looks like a real API key")
         for target in re.findall(r"\]\((?!https?://|#)([^)\s]+)\)", text):
             if not (file.parent / target).exists():
                 errors.append(f"{file.relative_to(ROOT)}: {target} does not exist")
@@ -79,6 +87,7 @@ def fetch(url):
 for manifest in ("plugin.json", "marketplace.json"):
     json.loads((ROOT / ".claude-plugin" / manifest).read_text(encoding="utf-8"))
 check_headers()
+check_keys()
 check_links(sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("skills/*/*.md")) + sorted(ROOT.glob("examples/*.md")))
 print("\n".join(errors) or "All checks passed")
 sys.exit(1 if errors else 0)
