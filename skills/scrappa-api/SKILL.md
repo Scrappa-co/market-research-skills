@@ -27,8 +27,8 @@ curl -sG "https://scrappa.co/api/PATH" -H "X-API-KEY: $SCRAPPA_API_KEY" --data-u
 ```
 
 4. Calculate the credits for the rest: number of requests x credits per request from the search list. Use the highest number of a range. Above 50 credits, tell the user the number and wait for a yes.
-5. Load the other pages that you need. Pages can overlap and can be short: remove double entries by ID, and do not trust a total before you have counted.
-6. If the user wants the newest entries and the endpoint cannot sort by date, load all pages up to 50 credits, sort them yourself, and say that newer ones can be missing.
+5. Load the other pages that you need. Pages can overlap and can be short: remove double entries by ID. Across websites the IDs differ: compare the title and the company, and show the oldest date. Do not trust a total before you have counted.
+6. If the user wants the newest entries, sort by date if the endpoint can, and check the dates in the answer: some websites ignore the order. If they are not in order, load all pages up to 50 credits, sort them yourself, and say that newer ones can be missing.
 7. Check that each entry fits the request. Say how many you removed.
 
 If the agent supports MCP, you can connect `https://scrappa.co/mcp` with the same header instead. `search-endpoints` finds an endpoint and `call-endpoint` runs it.

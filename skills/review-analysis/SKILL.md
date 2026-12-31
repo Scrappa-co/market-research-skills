@@ -47,13 +47,14 @@ done
 
 - Read the reviews yourself and group them by topic, for example delivery, price, support, quality. A keyword search alone misses the meaning.
 - One review can count for several topics.
-- The samples overlap. Say how many different reviews you read, and never add the two counts.
+- The samples can overlap. Compare date and text with a command, say how many different reviews you read, and never add the two counts.
+- On Google Maps, count topics only against the reviews with a text, for example "8 of 34 newest with a text". Use all ratings for the shares of the stars.
 - Leave out reviews that are clearly about another place or company.
 
 ## Output
 
 1. Score, number of reviews, and the share of 4 to 5 stars, 3 stars and 1 to 2 stars in the newest sample.
-2. Up to five complaints, sorted by the low sample. Each one has two counts, for example "17 of 40 low ratings, 6 of 60 newest", and one short quote with its date.
+2. Up to five complaints, sorted by the low sample. Each one has two counts, for example "17 of 40 low ratings, 6 of 60 newest", and one short quote with its date. If another complaint is among the most frequent in the newest sample, add it in one line.
 3. Up to three strengths, counted in the newest sample, each with one short quote and its date.
 4. How many reviews you read in each sample and from which period.
 

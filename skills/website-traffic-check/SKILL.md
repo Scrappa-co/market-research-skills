@@ -31,17 +31,18 @@ curl -sG "https://scrappa.co/api/similarweb" -H "X-API-KEY: $SCRAPPA_API_KEY" --
 
 ```bash
 curl -sG "https://scrappa.co/api/similarweb/overview-plus" -H "X-API-KEY: $SCRAPPA_API_KEY" --data-urlencode "domain=example.com" -o example.com-similar.json -w "%{http_code}\n"
-jq -r '.similar_sites | sort_by(-.affinity)[] | [.domain, .affinity, .category, (.description // "")[:120]] | @tsv' example.com-similar.json
+jq -r '.similar_sites | sort_by(-.affinity)[] | [.domain, .affinity, (.visits // 0 | floor), .category, (.description // "")[:120]] | @tsv' example.com-similar.json
 ```
 
-2. Choose the first five that sell the same kind of product. Leave out brands of the same company, comparison websites and other kinds of business. Name what you left out.
-3. Do step 2 of the first list for these five. Do not show `visits` from `similar_sites`: they differ from the visits of the newest month.
+2. Keep only websites that sell the same kind of product. Leave out other brands of the user's company, comparison websites and other kinds of business. If two belong to one company, keep the larger one. Name what you left out.
+3. If the user asks for the largest ones or for their size, take the five with the highest `visits`. Otherwise take the first five, and say that they are the most similar and not the largest.
+4. Do step 2 of the first list for these five. Show only the visits from there: `visits` in `similar_sites` differ from the newest month, so use them only to choose.
 
 ## Output
 
 1. A table with one row per domain: visits in the newest month, change from the oldest to the newest of the three months, the two largest sources with share, the top three countries with share.
 2. Up to three sentences: who grows, who gets more than half of its visits from one source, what the user can learn.
-3. The month of the data, and that the numbers are Similarweb estimates.
+3. The month of the data, and that the numbers are Similarweb estimates. If the newest month is November or December, say that a part of the change can be seasonal.
 
 ## Rules
 
