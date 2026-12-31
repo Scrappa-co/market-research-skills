@@ -22,7 +22,7 @@ curl -sG "https://scrappa.co/api/maps/simple-search" -H "X-API-KEY: $SCRAPPA_API
 3. The businesses are in `items`. Clean the list and count what you remove:
    - double entries, by `business_id`
    - other kinds of business: Google fills the list with them. Keep a place if one of its `subtypes` fits. Remove it if the name, the website or the other `subtypes` show another main business, for example a hotel with a gym. If only the name fits, keep it only when nothing speaks against it.
-   - places outside the city, by `full_address`. A district name or a postal code of the city counts as inside.
+   - places outside the city, by `full_address`. A district name counts as inside. If the address names another city, the place is outside, even with the same postal code.
    - places without an address, and entries that are only the name of a person without website and reviews
 4. If the user asks for all businesses, one search is not enough, even if `pagination.has_more` is false. Search again per district, for example "dentist in Hyde Park, Austin". Tell the user the number of requests first, and wait for a yes above ten. Put all files together and do step 3 again.
 5. Write the CSV with a CSV library, so commas and quotes stay correct. Leave a missing value empty. `phone_numbers` is a list: join it with `; `. If the user asks for a phone number or a website, keep the rows without it and say how many are empty.

@@ -48,7 +48,7 @@ done
 - Read the reviews yourself and group them by topic, for example delivery, price, support, quality. A keyword search alone misses the meaning.
 - One review can count for several topics.
 - The samples can overlap. Compare date and text with a command, say how many different reviews you read, and never add the two counts.
-- On Google Maps, count topics only against the reviews with a text, for example "8 of 34 newest with a text". Use all ratings for the shares of the stars.
+- On Google Maps, count topics only against the reviews with a text, for example "8 of 34 newest with a text". Use all of them, also those without a text, for the shares of the stars.
 - Leave out reviews that are clearly about another place or company.
 
 ## Output
