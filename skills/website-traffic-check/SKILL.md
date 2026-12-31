@@ -36,7 +36,7 @@ jq -r '.similar_sites | sort_by(-.affinity)[] | [.domain, .affinity, (.visits //
 
 2. Keep only websites that sell the same kind of product. Leave out other brands of the user's company, comparison websites and other kinds of business. If two belong to one company, keep the larger one. Name what you left out.
 3. If the user asks for the largest ones or for their size, take the five with the highest `visits`. Otherwise take the first five, and say that they are the most similar and not the largest.
-4. Do step 2 of the first list for these five. Show only the visits from there: `visits` in `similar_sites` differ from the newest month, so use them only to choose.
+4. Do step 2 of the first list for these five. Show only the visits from there: `visits` in `similar_sites` are old figures without a date (July 2025 when checked in December 2026), so use them only to choose.
 
 ## Output
 

@@ -30,13 +30,13 @@ jq -r '"total \(.total_results), in this file \(.ads | length), more \(.paginati
 
 3. If `has_more` is false, you have all ads: go on with step 4.
    - The user asks only about offers: read up to three more pages. Send the same request without `include_total` and with `--data-urlencode "cursor=NEXT_CURSOR"` from `pagination.next_cursor`. Then go on with step 4.
-   - The user asks for the longest-running ads: the order is by impressions and not by age, so the oldest ads can be missing. Send the request of step 2 with `end_date` and save it to its own file, for example `BRAND-ads-60.json`. It returns only ads that started before this day, so ads from the day itself are missing:
+   - The user asks for the longest-running ads: the order is by impressions and not by age, so the oldest ads can be missing. Send the request of step 2 with `end_date` and save it to its own file, for example `BRAND-ads-60.json`. It returns the ads that started on this day or before:
 
 ```bash
 --data-urlencode "end_date=$(( $(date +%s) - 60 * 86400 ))"
 ```
 
-   - Start with the day after the start of the oldest ad in step 2 that did not stop more than 30 days ago. More than 30 ads: use more days. Fewer than ten ads: use fewer days. If one day gives too few and another one too many, take the middle.
+   - Start with the start day of the oldest ad in step 2 that did not stop more than 30 days ago. More than 30 ads: use more days. Fewer than ten ads: use fewer days. If one day gives too few and another one too many, take the middle.
    - The list is complete only if `has_more` is false and the file holds as many ads as `total_results` says. Then the order is certain.
    - If `has_more` is false but the file holds fewer ads than `total_results`, Meta hides some ads: stop, because more tries do not help.
    - Try at most four days. Without a complete list, write "at least N days" and say that older ads are possible. If you need only the oldest ad, a complete list with one ad is enough.
